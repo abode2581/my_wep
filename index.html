@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاطعة سدني SYD | الموقع الرسمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #000814 100%);
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #4a90e2;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: url('https://cdn.discordapp.com/attachments/1473004252447113236/1473359505776578742/cropped-image.png?ex=699bdb37&is=699a89b7&hm=c21b12f53d7f5ba3d8ffbe42f0a2c9c81fc82d828cce67ff381bf3c208efa089&') center/cover no-repeat;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.7);
+            animation: logoGlow 2s infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(74, 144, 226, 0.7); }
+            50% { box-shadow: 0 0 40px rgba(74, 144, 226, 1); }
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #4a90e2, #002b5e, #000814);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(74, 144, 226, 0.5);
+        }
+
+        .discord-link {
+            background: #4a90e2;
+            color: #0a0a1a;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 1px solid #89c2ff;
+        }
+
+        .discord-link:hover {
+            background: #2266b8;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.6);
+        }
+
+        .main-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            gap: 25px;
+        }
+
+        .sidebar-rules {
+            flex: 0 0 260px;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(12px);
+            border: 2px solid #4a90e2;
+            border-radius: 30px;
+            padding: 25px 20px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .rules-header {
+            font-size: 28px;
+            font-weight: 900;
+            color: #89c2ff;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 15px;
+        }
+
+        .rules-header i {
+            color: #ffd700;
+            margin-left: 10px;
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(0, 20, 40, 0.5);
+            border-radius: 20px;
+            border-right: 4px solid #4a90e2;
+            transition: 0.2s;
+        }
+
+        .rules-list li:hover {
+            background: rgba(74, 144, 226, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .rules-list .rule-icon {
+            font-size: 22px;
+            color: #ffd700;
+            margin-left: 10px;
+        }
+
+        .rules-list .rule-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #89c2ff;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .rules-list .rule-desc {
+            font-size: 13px;
+            color: #b0c4de;
+            padding-right: 32px;
+        }
+
+        .container {
+            flex: 1;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(74, 144, 226, 0.08);
+            border-radius: 60px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(74, 144, 226, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #89c2ff, #4a90e2, #002b5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: #b0c4de;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .hero-btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .hero-btn-primary {
+            background: linear-gradient(45deg, #4a90e2, #002b5e);
+            color: white;
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(74, 144, 226, 0.6);
+        }
+
+        .hero-btn-discord {
+            background: #000814;
+            color: #89c2ff;
+            border: 2px solid #4a90e2;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 150px;
+            border: 1px solid #4a90e2;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: #89c2ff;
+            display: block;
+        }
+
+        .stat-label {
+            color: #b0c4de;
+            font-size: 16px;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #4a90e2;
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #4a90e2;
+            color: #000814;
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: #4a90e2;
+            color: #000814;
+            border-color: #89c2ff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid #4a90e2;
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #89c2ff;
+            box-shadow: 0 20px 40px rgba(74, 144, 226, 0.5);
+        }
+
+        .product-icon {
+            height: 120px;
+            background: linear-gradient(135deg, #002b5e, #000814);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            color: #89c2ff;
+            margin-bottom: 10px;
+        }
+
+        .product-duration {
+            background: rgba(74, 144, 226, 0.2);
+            padding: 5px 12px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #89c2ff;
+            font-size: 14px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .product-features li {
+            padding: 6px 0;
+            color: #b0c4de;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .product-features li i {
+            color: #ffd700;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: #89c2ff;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #4a90e2, #002b5e);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            background: #2266b8;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.6);
+        }
+
+        .coming-soon-section {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(74, 144, 226, 0.08);
+            border: 3px dashed #4a90e2;
+            border-radius: 60px;
+            margin: 30px 0;
+        }
+
+        .coming-soon-icon {
+            font-size: 100px;
+            color: #89c2ff;
+            margin-bottom: 30px;
+            animation: carBounce 2s infinite;
+        }
+
+        @keyframes carBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .coming-soon-title {
+            font-size: 48px;
+            color: #89c2ff;
+            margin-bottom: 20px;
+        }
+
+        .coming-soon-text {
+            font-size: 20px;
+            color: #b0c4de;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #b0c4de;
+            border-top: 2px solid #4a90e2;
+            margin-top: 60px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #0a0a1a;
+            border: 2px solid #4a90e2;
+            border-radius: 15px;
+            color: white;
+            z-index: 2000;
+            display: none;
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* تنسيق الـ Embed */
+        .embed-message {
+            background: #2b2d31;
+            border-right: 4px solid #4a90e2;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 10px 0;
+            max-width: 600px;
+        }
+        .embed-title {
+            color: #4a90e2;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .embed-description {
+            color: #dbdee1;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        .embed-field {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #3d3f45;
+        }
+        .embed-field-name {
+            color: #949ba4;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .embed-field-value {
+            color: #dbdee1;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-img"></div>
+            <h1>مقاطعة سدني SYD</h1>
+        </div>
+        <a href="https://discord.gg/myYG2RXQ2y" target="_blank" class="discord-link">
+            <i class="fab fa-discord"></i>
+            سيرفر الديسكورد
+        </a>
+    </nav>
+
+    <div class="main-layout">
+        <aside class="sidebar-rules">
+            <div class="rules-header">
+                <i class="fas fa-gavel"></i> القوانين
+            </div>
+            <ul class="rules-list">
+                <li>
+                    <span class="rule-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span class="rule-title">الالتزام بالاحترام</span>
+                    <span class="rule-desc">يجب احترام الجميع، لا مكان للتنمر أو الإساءة.</span>
+                </li>
+                <li>
+                    <span class="rule-icon"><i class="fas fa-coins"></i></span>
+                    <span class="rule-title">الدفع أولاً</span>
+                    <span class="rule-desc">جميع المبيعات تتم بالدفع المسبق عبر العملات المدعومة.</span>
+                </li>
+                <li>
+                    <span class="rule-icon"><i class="fas fa-undo-alt"></i></span>
+                    <span class="rule-title">لا استرجاع</span>
+                    <span class="rule-desc">الباقات الرقمية غير قابلة للاسترجاع أو الاستبدال.</span>
+                </li>
+                <li>
+                    <span class="rule-icon"><i class="fas fa-ticket-alt"></i></span>
+                    <span class="rule-title">فتح تذكرة</span>
+                    <span class="rule-desc">للاستفسار أو الشراء، يجب فتح تذكرة في سيرفر الديسكورد.</span>
+                </li>
+                <li>
+                    <span class="rule-icon"><i class="fas fa-ban"></i></span>
+                    <span class="rule-title">الغش والاحتيال</span>
+                    <span class="rule-desc">أي محاولة احتيال تؤدي إلى حظر فوري.</span>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="container">
+            <section class="hero-section">
+                <h1 class="hero-title">✨ مقاطعة سدني SYD ✨</h1>
+                <p class="hero-subtitle">أفخم الباقات وأقوى العروض لمجتمع MTA</p>
+                
+                <div class="hero-buttons">
+                    <button class="hero-btn hero-btn-primary" onclick="showPackages()">
+                        <i class="fas fa-store"></i>
+                        المتجر
+                    </button>
+                    <a href="https://discord.gg/myYG2RXQ2y" target="_blank" class="hero-btn hero-btn-discord">
+                        <i class="fab fa-discord"></i>
+                        انضم لسيرفرنا
+                    </a>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">7</span>
+                        <span class="stat-label">باقة مميزة</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">368</span>
+                        <span class="stat-label">عضو</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">دعم فني</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="showPackages()">
+                    <i class="fas fa-gem"></i> الباقات
+                </button>
+                <button class="tab-btn" onclick="showCars()">
+                    <i class="fas fa-car"></i> السيارات
+                </button>
+            </div>
+
+            <div id="productsGrid" class="products-grid"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <footer class="footer">
+        © 2025 مقاطعة سدني SYD - جميع الحقوق محفوظة
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // ويب هوك الرئيسي
+        const WEBHOOK_MAIN = 'https://discord.com/api/webhooks/1475070841694715975/PexBiauwl0HI1O_4mirYMDIS-74AsXc0DJOyB9OxJkakZHxmck2PElBD5SFwIx0Gsj2K';
+        
+        // ويب هوك الثاني (للكات)
+        const WEBHOOK_LOCS = 'https://discord.com/api/webhooks/1475071439773368400/egTeKgjCOTzlSyrle2VYU_6SVAx4yPtRTfjCMKGEkTliOCqAJJ0uBbvKVymUAJE9FjoL';
+
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#4a90e2' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5 },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#4a90e2',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 3,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out'
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' }
+                }
+            },
+            retina_detect: true
+        });
+
+        const packages = [
+            {
+                id: 1,
+                name: '🥉 راعي برونزي',
+                price: 2,
+                icon: '🥉',
+                duration: '15 يوم',
+                features: ['⚡ 5 ساعات ضعف خبرة', '⭐ 1000 XP', '💰 500,000 فلوس']
+            },
+            {
+                id: 2,
+                name: '🥈 راعي فضي',
+                price: 4,
+                icon: '🥈',
+                duration: '30 يوم',
+                features: ['⚡ 8 ساعات ضعف خبرة', '⭐ 2500 XP', '💰 1,000,000 فلوس']
+            },
+            {
+                id: 3,
+                name: '🥇 راعي ذهبي',
+                price: 6,
+                icon: '🥇',
+                duration: '30 يوم',
+                features: ['⚡ 10 ساعات ضعف خبرة', '⭐ 5000 XP', '💰 1,500,000 فلوس']
+            },
+            {
+                id: 4,
+                name: '🎯 راعي استراتيجي',
+                price: 8,
+                icon: '🎯',
+                duration: '30 يوم',
+                features: ['⚡ 12 ساعة ضعف خبرة', '⭐ 4000 XP', '💰 2,500,000 فلوس', '🔫 رخصة سلاح 14 يوم']
+            },
+            {
+                id: 5,
+                name: '💪 راعي أساسي',
+                price: 10,
+                icon: '💪',
+                duration: '30 يوم',
+                features: ['⚡ 14 ساعة ضعف خبرة', '⭐ 4500 XP', '💰 3,000,000 فلوس', '🔫 رخصة سلاح 15 يوم', '🏠 سكن خاص']
+            },
+            {
+                id: 6,
+                name: '👑 راعي بريميوم',
+                price: 12,
+                icon: '👑',
+                duration: '30 يوم',
+                features: ['⚡ 15 ساعة ضعف خبرة', '⭐ 5000 XP', '💰 4,000,000 فلوس', '🔫 رخصة سلاح 30 يوم', '🏠 سكن خاص']
+            },
+            {
+                id: 7,
+                name: '💎 راعي بريميوم بلص',
+                price: 20,
+                icon: '💎',
+                duration: '30 يوم',
+                features: ['⚡ 15 ساعة ضعف خبرة', '⭐ 7000 XP', '💰 6,000,000 فلوس', '🔫 رخصة سلاح 30 يوم', '🏠 سكن خاص']
+            }
+        ];
+
+        function showPackages() {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                if (i === 0) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = packages.map(p => `
+                <div class="product-card">
+                    <div class="product-icon">${p.icon}</div>
+                    <div class="product-info">
+                        <h3 class="product-title">${p.name}</h3>
+                        <div class="product-duration"><i class="far fa-clock"></i> ${p.duration}</div>
+                        <ul class="product-features">
+                            ${p.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}
+                        </ul>
+                        <div class="product-price">$${p.price}</div>
+                        <button class="buy-btn" onclick="buyProduct(${p.id}, '${p.name}', ${p.price})">
+                            <i class="fas fa-ticket-alt"></i> للشراء الرجاء فتح تكت
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showCars() {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                if (i === 1) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = `
+                <div class="coming-soon-section">
+                    <div class="coming-soon-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h2 class="coming-soon-title">🚗 قريباً</h2>
+                    <p class="coming-soon-text">قسم السيارات قيد التطوير وسيتم إطلاقه قريباً</p>
+                    <p style="color: #4a90e2; margin-top: 20px;">✨ ترقبوا المفاجآت ✨</p>
+                </div>
+            `;
+        }
+
+        function buyProduct(id, name, price) {
+            showNotification('✅ سيتم تحويلك إلى سيرفر الديسكورد لفتح تذكرة');
+            
+            fetch(WEBHOOK_LOCS, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'نظام المتجر',
+                    content: `🛒 **شراء جديد**\n**المنتج:** ${name}\n**السعر:** $${price}\n**الوقت:** ${new Date().toLocaleString('ar-EG')}`
+                })
+            }).catch(console.error);
+            
+            setTimeout(() => {
+                window.open('https://discord.gg/myYG2RXQ2y', '_blank');
+            }, 1500);
+        }
+
+        function showNotification(msg) {
+            const notif = document.getElementById('notification');
+            notif.textContent = msg;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
+        }
+
+        // ===== إرسال رسالة Embed مرة واحدة فقط (بدون @everyone) =====
+        window.onload = function() {
+            showPackages();
+            
+            // التحقق إذا تم الإرسال مسبقاً
+            const sentKey = 'syd_embed_sent';
+            const alreadySent = localStorage.getItem(sentKey);
+            
+            // اذا لم يتم الإرسال مسبقاً
+            if (!alreadySent) {
+                const siteUrl = window.location.href;
+                
+                // إنشاء Embed متكامل (بدون @everyone)
+                const embedMessage = {
+                    username: 'مقاطعة سدني SYD',
+                    avatar_url: 'https://cdn.discordapp.com/attachments/1473004252447113236/1473359505776578742/cropped-image.png?ex=699bdb37&is=699a89b7&hm=c21b12f53d7f5ba3d8ffbe42f0a2c9c81fc82d828cce67ff381bf3c208efa089&',
+                    embeds: [{
+                        title: 'موقع مقاطعة سدني SYD الرسمي',
+                        description: 'اهلاً، موقع مقاطعة سدني SYD الرسمي يشمل المتجر ويشمل بعض التحديثات عن الخادم من فترة الى اخرى.\nويشمل أيضاً استرجاع كلمة المرور، ويشمل حالة الخوادم وطريقة اللعب وكيفيتها أيضاً.',
+                        color: 0x4a90e2,
+                        fields: [
+                            {
+                                name: 'بعض منتجات المتجر',
+                                value: 'الرواعي المتنوعة\nبعض المركبات المميزة\nضعف الخبرة',
+                                inline: true
+                            },
+                            {
+                                name: 'بعض المميزات',
+                                value: 'حماية الحساب عن طريق الايميل\nالتحديثات وكيفية اللعب\nحالة الخادم',
+                                inline: true
+                            },
+                            {
+                                name: 'أسئلة متكررة',
+                                value: 'ليه ندعم/نشتري؟ المقصود بالشراء من المتجر هو التبرع أو دعم السيرفر باختيارك.\nما هي طريقة الدفع في المتجر؟ جميع طرق الدفع المختلفة مثل فودافون كاش والعالمية مثل باي بال.\nكم المدة المتوقعة لتسليم الطلب؟ في حال تم الطلب بدون اي مشاكل والدفع تم، سيتم تسليمها تلقائياً (آلي).\nاذا شريت وحصلت مشكلة في الدفع؟ روم التذاكر يوجد فيه قسم يخص الموقع، قم بفتحه واتبع الخطوات وسيتم حلها بأقرب وقت.'
+                            },
+                            {
+                                name: '❌ هل يمكن طلب استرجاع للأموال المدفوعة؟',
+                                value: 'لا، جميع المشتريات التي في الموقع لا تشمل الاسترجاع نهائياً لأي سبب كان.',
+                                inline: true
+                            },
+                            {
+                                name: '🔄 هل يمكن شراء رواعي مختلفة في نفس الشهر؟',
+                                value: 'نعم بإمكانك بشرط يكون مختلف، مثلاً فضي وذهبي.',
+                                inline: true
+                            },
+                            {
+                                name: '🚫 هل الشراء يعفيك من الباند؟',
+                                value: 'لا، في حال قمت بمخالفة القوانين العامة في الديسكورد.',
+                                inline: true
+                            },
+                            {
+                                name: '⏳ هل يخصم وقت من ضعف الخبرة في حال كنت غير متصل؟',
+                                value: 'لا، الضعف يتم خصمه فقط في حال كنت متصلاً في الخادم.',
+                                inline: true
+                            },
+                            {
+                                name: '➕ في حال قمت بشراء أكثر من ضعف خبرة؟',
+                                value: 'سيتم جمعها على ضعف خبرة واحد مثلاً 24 ساعة و12 ساعة المجموع 36 ساعة.',
+                                inline: true
+                            }
+                        ],
+                        footer: {
+                            text: 'مقاطعة سدني SYD',
+                            icon_url: 'https://cdn.discordapp.com/attachments/1473004252447113236/1473359505776578742/cropped-image.png?ex=699bdb37&is=699a89b7&hm=c21b12f53d7f5ba3d8ffbe42f0a2c9c81fc82d828cce67ff381bf3c208efa089&'
+                        },
+                        timestamp: new Date().toISOString(),
+                        url: siteUrl
+                    }]
+                };
+
+                // إرسال إلى الويب هوك الرئيسي
+                fetch(WEBHOOK_MAIN, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(embedMessage)
+                }).then(response => {
+                    if (response.ok) {
+                        console.log('✅ تم إرسال الـ Embed بنجاح');
+                        
+                        // حفظ في localStorage انه تم الإرسال
+                        localStorage.setItem(sentKey, 'true');
+                        
+                        // إرسال تأكيد للوكات
+                        fetch(WEBHOOK_LOCS, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                username: 'نظام التشغيل',
+                                content: `🚀 **تم تشغيل الموقع بنجاح**\n**الوقت:** ${new Date().toLocaleString('ar-EG')}\n**الرابط:** ${siteUrl}\n✅ **تم إرسال الـ Embed (بدون @everyone)**`
+                            })
+                        }).catch(console.error);
+                        
+                    } else {
+                        console.error('❌ فشل إرسال الـ Embed');
+                        
+                        fetch(WEBHOOK_LOCS, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                username: 'نظام التشغيل',
+                                content: `⚠️ **فشل إرسال الـ Embed**\n**الوقت:** ${new Date().toLocaleString('ar-EG')}\n**الرابط:** ${siteUrl}`
+                            })
+                        }).catch(console.error);
+                    }
+                }).catch(error => {
+                    console.error('❌ خطأ في الاتصال:', error);
+                    
+                    fetch(WEBHOOK_LOCS, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: 'نظام التشغيل',
+                            content: `❌ **خطأ في الاتصال**\n**الوقت:** ${new Date().toLocaleString('ar-EG')}\n**الرابط:** ${siteUrl}`
+                        })
+                    }).catch(console.error);
+                });
+            } else {
+                console.log('✅ تم إرسال الـ Embed مسبقاً، لن يتم الإرسال مرة أخرى');
+                
+                fetch(WEBHOOK_LOCS, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: 'نظام التشغيل',
+                        content: `🔄 **تم إعادة تشغيل الموقع**\n**الوقت:** ${new Date().toLocaleString('ar-EG')}\n**الرابط:** ${window.location.href}\n⚠️ **لم يتم إرسال الـ Embed (تم إرساله مسبقاً)**`
+                    })
+                }).catch(console.error);
+            }
+        };
+    </script>
+</body>
+</html>
